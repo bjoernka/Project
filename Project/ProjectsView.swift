@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct ProjectsView: View {
+    // Optional strings so AppStorage value and tag value are the same type
+    static let openTag: String? = "Open"
+    static let closedTag: String? = "Closed"
+    
     let showClosedProjects: Bool
     
     let projects: FetchRequest<Project>
