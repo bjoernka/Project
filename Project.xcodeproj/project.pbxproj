@@ -17,6 +17,8 @@
 		193D9E4F291122930012B961 /* ProjectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E4E291122930012B961 /* ProjectsView.swift */; };
 		193D9E512912788F0012B961 /* Item-CoreDataHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */; };
 		193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */; };
+		193D9E552914D2850012B961 /* EditItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E542914D2850012B961 /* EditItemView.swift */; };
+		193D9E572914D7390012B961 /* ItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E562914D7390012B961 /* ItemRowView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +34,8 @@
 		193D9E4E291122930012B961 /* ProjectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsView.swift; sourceTree = "<group>"; };
 		193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Item-CoreDataHelpers.swift"; sourceTree = "<group>"; };
 		193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Project-CoreDataHelpers.swift"; sourceTree = "<group>"; };
+		193D9E542914D2850012B961 /* EditItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditItemView.swift; sourceTree = "<group>"; };
+		193D9E562914D7390012B961 /* ItemRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +79,8 @@
 				193D9E4E291122930012B961 /* ProjectsView.swift */,
 				193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */,
 				193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */,
+				193D9E542914D2850012B961 /* EditItemView.swift */,
+				193D9E562914D7390012B961 /* ItemRowView.swift */,
 			);
 			path = Project;
 			sourceTree = "<group>";
@@ -161,10 +167,12 @@
 				193D9E48290FD2A50012B961 /* Main.xcdatamodeld in Sources */,
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
+				193D9E572914D7390012B961 /* ItemRowView.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
 				193D9E4D291122260012B961 /* HomeView.swift in Sources */,
 				193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */,
 				193D9E512912788F0012B961 /* Item-CoreDataHelpers.swift in Sources */,
+				193D9E552914D2850012B961 /* EditItemView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
