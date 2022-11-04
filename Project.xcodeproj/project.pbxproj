@@ -19,6 +19,7 @@
 		193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */; };
 		193D9E552914D2850012B961 /* EditItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E542914D2850012B961 /* EditItemView.swift */; };
 		193D9E572914D7390012B961 /* ItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E562914D7390012B961 /* ItemRowView.swift */; };
+		193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E5829150EC90012B961 /* Binding-onChange.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Project-CoreDataHelpers.swift"; sourceTree = "<group>"; };
 		193D9E542914D2850012B961 /* EditItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditItemView.swift; sourceTree = "<group>"; };
 		193D9E562914D7390012B961 /* ItemRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRowView.swift; sourceTree = "<group>"; };
+		193D9E5829150EC90012B961 /* Binding-onChange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Binding-onChange.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,6 +83,7 @@
 				193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */,
 				193D9E542914D2850012B961 /* EditItemView.swift */,
 				193D9E562914D7390012B961 /* ItemRowView.swift */,
+				193D9E5829150EC90012B961 /* Binding-onChange.swift */,
 			);
 			path = Project;
 			sourceTree = "<group>";
@@ -168,6 +171,7 @@
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
 				193D9E572914D7390012B961 /* ItemRowView.swift in Sources */,
+				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
 				193D9E4D291122260012B961 /* HomeView.swift in Sources */,
 				193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */,
