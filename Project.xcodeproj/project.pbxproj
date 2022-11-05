@@ -22,6 +22,7 @@
 		193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E5829150EC90012B961 /* Binding-onChange.swift */; };
 		193D9E5B2915138F0012B961 /* ProjectHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */; };
 		193D9E5D291518E10012B961 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 193D9E5C291518E10012B961 /* Colors.xcassets */; };
+		193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E5E29151A1E0012B961 /* EditProjectView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +43,7 @@
 		193D9E5829150EC90012B961 /* Binding-onChange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Binding-onChange.swift"; sourceTree = "<group>"; };
 		193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectHeaderView.swift; sourceTree = "<group>"; };
 		193D9E5C291518E10012B961 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
+		193D9E5E29151A1E0012B961 /* EditProjectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProjectView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +92,7 @@
 				193D9E5829150EC90012B961 /* Binding-onChange.swift */,
 				193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */,
 				193D9E5C291518E10012B961 /* Colors.xcassets */,
+				193D9E5E29151A1E0012B961 /* EditProjectView.swift */,
 			);
 			path = Project;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 				193D9E5B2915138F0012B961 /* ProjectHeaderView.swift in Sources */,
 				193D9E48290FD2A50012B961 /* Main.xcdatamodeld in Sources */,
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
+				193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
 				193D9E572914D7390012B961 /* ItemRowView.swift in Sources */,
 				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
