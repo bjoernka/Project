@@ -15,6 +15,10 @@ struct ProjectsView: View {
     @EnvironmentObject var dataController: DataController
     @Environment(\.managedObjectContext) var managedObjectContext
     
+    @State private var showingSortOrder = false
+    
+    @State private var sortOrder = Item.SortOrder.optimised
+    
     let showClosedProjects: Bool
     
     let projects: FetchRequest<Project>
@@ -33,7 +37,7 @@ struct ProjectsView: View {
             List {
                 ForEach(projects.wrappedValue) { project in
                     Section(header: ProjectHeaderView(project: project)) {
-                        ForEach(project.projectItems) { item in
+                        ForEach(project.projectItems(using: sortOrder)) { item in
                             ItemRowView(item: item)
                         }
                         // offsets is index-set (already sorted, with unique integers), not an array
@@ -70,24 +74,42 @@ struct ProjectsView: View {
             .listStyle(InsetGroupedListStyle())
             .navigationTitle(showClosedProjects ? "Closed Projects" : "Open Projects")
             .toolbar {
-                // don't add new closed projects
-                if showClosedProjects == false {
-                    // no toolbarButton necessary, let system decide where it needs to go depending on platform (iOS, macOS, tvOS)
-                    Button {
-                        // animates in new project
-                        withAnimation {
-                            let project = Project(context: managedObjectContext)
-                            project.closed = false
-                            project.creationDate = Date()
-                            dataController.save()
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    // don't add new closed projects
+                    if showClosedProjects == false {
+                        // no toolbarButton necessary, let system decide where it needs to go depending on platform (iOS, macOS, tvOS)
+                        Button {
+                            // animates in new project
+                            withAnimation {
+                                let project = Project(context: managedObjectContext)
+                                project.closed = false
+                                project.creationDate = Date()
+                                dataController.save()
+                            }
+                        } label: {
+                            Label("Add Project", systemImage: "plus")
                         }
+                    }
+                }
+                
+                ToolbarItem(placement:.navigationBarLeading) {
+                    Button {
+                        showingSortOrder.toggle()
                     } label: {
-                        Label("Add Project", systemImage: "plus")
+                        Label("Sort", systemImage: "arrow.up.arrow.down")
                     }
                 }
             }
+            
+            .confirmationDialog("Sort Items" ,isPresented: $showingSortOrder, titleVisibility: .visible) {
+                Button("Optimised") { sortOrder = .optimised}
+                Button("Creation Date") { sortOrder = .creationDate}
+                Button("Title") { sortOrder  = .title}
+            }
         }
     }
+    
+
 }
 
 struct ProjectsView_Previews: PreviewProvider {
