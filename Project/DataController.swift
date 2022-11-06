@@ -16,6 +16,7 @@ class DataController: ObservableObject {
         container = NSPersistentCloudKitContainer(name: "Main")
         
         if inMemory {
+            // /dev/null = deadspace, so any data that we don't want to store (Swift previews, unit tests etc.) gets destroyed
             container.persistentStoreDescriptions.first?.url = URL(filePath: "/dev/null")
         }
         

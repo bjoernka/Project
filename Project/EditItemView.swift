@@ -20,6 +20,7 @@ struct EditItemView: View {
     init(item: Item) {
         self.item = item
         
+        // State(wrappedValue) creates propertyWrapper, so we can assign itemTitle to title
         _title = State(wrappedValue: item.itemTitle)
         _detail = State(wrappedValue: item.itemDetail)
         _priority = State(wrappedValue: Int(item.priority))
