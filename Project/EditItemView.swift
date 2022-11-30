@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct EditItemView: View {
+    @AppStorage("score") var score: Int?
     let item: Item
     
     @EnvironmentObject var dataController: DataController
@@ -16,6 +17,8 @@ struct EditItemView: View {
     @State private var detail: String
     @State private var priority: Int
     @State private var completed: Bool
+    
+    @State var newScore = 0
     
     init(item: Item) {
         self.item = item
@@ -49,7 +52,7 @@ struct EditItemView: View {
         }
         .navigationTitle("Edit Item")
         .onDisappear(perform: dataController.save)
-        //.onChange(of: $title) { _  in update() }
+        .onChange(of: completed) { _  in updateScore() }
     }
     
     func update() {
@@ -60,6 +63,19 @@ struct EditItemView: View {
         item.detail = detail
         item.priority = Int16(priority)
         item.completed = completed
+    
+    }
+    
+    func updateScore() {
+        if completed == true {
+            if item.priority == 1 {
+                score = Int(score ?? 0) + 10
+            } else if item.priority == 2 {
+                score = Int(score ?? 0) + 20
+            } else if item.priority == 3 {
+                score = Int(score ?? 0) + 30
+            }
+        }
     }
 }
 

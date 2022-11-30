@@ -9,6 +9,7 @@ import CoreData
 import SwiftUI
 
 struct HomeView: View {
+    @AppStorage("score") var score: Int?
     static let tag: String? = "Home"
     
     @EnvironmentObject var dataController: DataController
@@ -18,7 +19,12 @@ struct HomeView: View {
     
     init() {
         let request: NSFetchRequest<Item> = Item.fetchRequest()
-        request.predicate = NSPredicate(format: "completed = false")
+        // only show items that are uncompleted AND project is not closed
+        let completedPredicate = NSPredicate(format: "completed = false")
+        let openPredicate = NSPredicate(format: "project.closed = false")
+        let compoundPredicate = NSCompoundPredicate(type: .and, subpredicates: [completedPredicate, openPredicate])
+        
+        request.predicate = compoundPredicate
         
         request.sortDescriptors = [
             NSSortDescriptor(keyPath: \Item.priority, ascending: false)
@@ -30,6 +36,23 @@ struct HomeView: View {
     
     var projectRows: [GridItem] {
         [GridItem(.fixed(100))]
+    }
+    
+    var scoreToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarLeading) {
+            Text("\(score ?? 0) points")
+                .foregroundColor(.secondary)
+                .bold()
+        }
+    }
+    
+    var addDataToolBarItem: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarTrailing) {
+            Button("Add Data") {
+                dataController.deleteAll()
+                try? dataController.createSampleData()
+            }
+        }
     }
     
     var body: some View {
@@ -53,10 +76,8 @@ struct HomeView: View {
             .background(Color.systemGroupedBackground.ignoresSafeArea())
             .navigationTitle("Home")
             .toolbar {
-                Button("Add Data") {
-                    dataController.deleteAll()
-                    try? dataController.createSampleData()
-                }
+                scoreToolbarItem
+                addDataToolBarItem
             }
         }
     }
