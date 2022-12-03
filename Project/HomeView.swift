@@ -11,33 +11,35 @@ import SwiftUI
 struct HomeView: View {
     @AppStorage("score") var score: Int?
     static let tag: String? = "Home"
-    
+
     @EnvironmentObject var dataController: DataController
-    
-    @FetchRequest(entity: Project.entity(), sortDescriptors: [NSSortDescriptor(keyPath: \Project.title, ascending: true)], predicate: NSPredicate(format: "closed = false")) var projects: FetchedResults<Project>
+
+    @FetchRequest(entity: Project.entity(),
+                  sortDescriptors: [NSSortDescriptor(keyPath: \Project.title, ascending: true)],
+                  predicate: NSPredicate(format: "closed = false")) var projects: FetchedResults<Project>
     let items: FetchRequest<Item>
-    
+
     init() {
         let request: NSFetchRequest<Item> = Item.fetchRequest()
         // only show items that are uncompleted AND project is not closed
         let completedPredicate = NSPredicate(format: "completed = false")
         let openPredicate = NSPredicate(format: "project.closed = false")
         let compoundPredicate = NSCompoundPredicate(type: .and, subpredicates: [completedPredicate, openPredicate])
-        
+
         request.predicate = compoundPredicate
-        
+
         request.sortDescriptors = [
             NSSortDescriptor(keyPath: \Item.priority, ascending: false)
         ]
-        
+
         request.fetchLimit = 10
         items = FetchRequest(fetchRequest: request)
     }
-    
+
     var projectRows: [GridItem] {
         [GridItem(.fixed(100))]
     }
-    
+
     var scoreToolbarItem: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
             Text("\(score ?? 0) points")
@@ -45,7 +47,7 @@ struct HomeView: View {
                 .bold()
         }
     }
-    
+
     var addDataToolBarItem: some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             Button("Add Data") {
@@ -54,7 +56,7 @@ struct HomeView: View {
             }
         }
     }
-    
+
     var body: some View {
         NavigationView {
             ScrollView {
@@ -82,7 +84,6 @@ struct HomeView: View {
         }
     }
 }
-
 
 struct HomeView_Previews: PreviewProvider {
     static var previews: some View {

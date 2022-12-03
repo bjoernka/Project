@@ -10,33 +10,33 @@ import SwiftUI
 struct EditItemView: View {
     @AppStorage("score") var score: Int?
     let item: Item
-    
+
     @EnvironmentObject var dataController: DataController
-    
+
     @State private var title: String
     @State private var detail: String
     @State private var priority: Int
     @State private var completed: Bool
-    
+
     @State var newScore = 0
-    
+
     init(item: Item) {
         self.item = item
-        
+
         // State(wrappedValue) creates propertyWrapper, so we can assign itemTitle to title
         _title = State(wrappedValue: item.itemTitle)
         _detail = State(wrappedValue: item.itemDetail)
         _priority = State(wrappedValue: Int(item.priority))
         _completed = State(wrappedValue: item.completed)
     }
-    
+
     var body: some View {
         Form {
             Section(header: Text("Basic settings")) {
                 TextField("Item name", text: $title.onChange(update))
                 TextField("Description", text: $detail.onChange(update))
             }
-            
+
             Section(header: Text("Priority")) {
                 Picker("Priority", selection: $priority.onChange(update)) {
                     Text("Low").tag(1)
@@ -45,7 +45,7 @@ struct EditItemView: View {
                 }
                 .pickerStyle(SegmentedPickerStyle())
             }
-            
+
             Section {
                 Toggle("Mark Completed", isOn: $completed.onChange(update))
             }
@@ -54,18 +54,18 @@ struct EditItemView: View {
         .onDisappear(perform: dataController.save)
         .onChange(of: completed) { _  in updateScore() }
     }
-    
+
     func update() {
-        //item.project instead of item so completionAmount gets updated as well
+        // item.project instead of item so completionAmount gets updated as well
         item.project?.objectWillChange.send()
-        
+
         item.title = title
         item.detail = detail
         item.priority = Int16(priority)
         item.completed = completed
-    
+
     }
-    
+
     func updateScore() {
         if completed == true {
             if item.priority == 1 {

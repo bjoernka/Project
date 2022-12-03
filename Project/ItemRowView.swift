@@ -10,7 +10,7 @@ import SwiftUI
 struct ItemRowView: View {
     @ObservedObject var project: Project
     @ObservedObject var item: Item
-    
+
     // property instead of method so it has constant time complexity
     var icon: some View {
         if item.completed {
@@ -19,14 +19,14 @@ struct ItemRowView: View {
         } else if item.priority == 3 {
             return Image(systemName: "checkmark.circle")
                 .foregroundColor(.clear)
-            //return Image(systemName: "exclamationmark.triangle")
+            // return Image(systemName: "exclamationmark.triangle")
             //    .foregroundColor(Color(project.projectColor))
         } else {
             return Image(systemName: "checkmark.circle")
                 .foregroundColor(.clear)
         }
     }
-    
+
     var body: some View {
         NavigationLink(destination: EditItemView(item: item)) {
             Label {

@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
-    // SceneStorage instead of AppStorage, so selectedView is attached to individual instances of the application (important for iPadOS
+    // SceneStorage instead of AppStorage, so selectedView is attached
+    // to individual instances of the application (important for iPadOS
     // selectedView is optional, so at the first start it will show HomeView
     @SceneStorage("selectedView") var selectedView: String?
-    
+
     var body: some View {
         TabView(selection: $selectedView) {
             HomeView()
@@ -20,21 +21,21 @@ struct ContentView: View {
                     Image(systemName: "house")
                     Text("Home")
                 }
-            
+
             ProjectsView(showClosedProjects: false)
                 .tag(ProjectsView.openTag)
                 .tabItem {
                     Image(systemName: "list.bullet")
                     Text("Open")
                 }
-            
+
             ProjectsView(showClosedProjects: true)
                 .tag(ProjectsView.closedTag)
                 .tabItem {
                     Image(systemName: "checkmark")
                     Text("Closed")
                 }
-            
+
             AwardsView()
                 .tag(AwardsView.tag)
                 .tabItem {
@@ -47,7 +48,7 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var dataController = DataController.preview
-    
+
     static var previews: some View {
         ContentView()
             .environment(\.managedObjectContext, dataController.container.viewContext)

@@ -11,27 +11,27 @@ struct ProjectsView: View {
     // Optional strings so AppStorage value and tag value are the same type
     static let openTag: String? = "Open"
     static let closedTag: String? = "Closed"
-    
+
     @EnvironmentObject var dataController: DataController
     @Environment(\.managedObjectContext) var managedObjectContext
-    
+
     @State private var showingSortOrder = false
-    
+
     @State private var sortOrder = Item.SortOrder.optimised
-    
+
     let showClosedProjects: Bool
-    
+
     let projects: FetchRequest<Project>
-    
+
     init(showClosedProjects: Bool) {
         self.showClosedProjects = showClosedProjects
-        
+
         projects = FetchRequest<Project>(entity: Project.entity(),
         sortDescriptors: [
             NSSortDescriptor(keyPath: \Project.creationDate, ascending: false)
-        ],  predicate: NSPredicate(format: "closed = %d", showClosedProjects))
+        ], predicate: NSPredicate(format: "closed = %d", showClosedProjects))
     }
-    
+
     var projectsList: some View {
         List {
             ForEach(projects.wrappedValue) { project in
@@ -43,7 +43,7 @@ struct ProjectsView: View {
                     .onDelete { offsets in
                        delete(offsets, from: project)
                     }
-                    
+
                     if showClosedProjects == false {
                         Button {
                             addItem(to: project)
@@ -61,7 +61,7 @@ struct ProjectsView: View {
         ToolbarItem(placement: .navigationBarTrailing) {
             // don't add new closed projects
             if showClosedProjects == false {
-                // no toolbarButton necessary, let system decide where it needs to go depending on platform (iOS, macOS, tvOS)
+                // no toolbarButton necessary, let system decide depending on platform (iOS, macOS, tvOS)
                 Button(action: addProject) {
                     if UIAccessibility.isVoiceOverRunning {
                         Text("Add Project")
@@ -72,9 +72,9 @@ struct ProjectsView: View {
             }
         }
     }
-    
+
     var sortOrderToolbarItem: some ToolbarContent {
-        ToolbarItem(placement:.navigationBarLeading) {
+        ToolbarItem(placement: .navigationBarLeading) {
             Button {
                 showingSortOrder.toggle()
             } label: {
@@ -82,7 +82,7 @@ struct ProjectsView: View {
             }
         }
     }
-    
+
     var body: some View {
         NavigationView {
             Group {
@@ -98,17 +98,17 @@ struct ProjectsView: View {
                 addProjectToolbarItem
                 sortOrderToolbarItem
             }
-            
-            .confirmationDialog("Sort Items" ,isPresented: $showingSortOrder, titleVisibility: .visible) {
+
+            .confirmationDialog("Sort Items", isPresented: $showingSortOrder, titleVisibility: .visible) {
                 Button("Optimised") { sortOrder = .optimised}
                 Button("Creation Date") { sortOrder = .creationDate}
                 Button("Title") { sortOrder  = .title}
             }
-            
+
             SelectSomethingView()
         }
     }
-    
+
     func addProject() {
         withAnimation {
             let project = Project(context: managedObjectContext)
@@ -117,7 +117,7 @@ struct ProjectsView: View {
             dataController.save()
         }
     }
-    
+
     func addItem(to project: Project) {
         withAnimation {
             let item = Item(context: managedObjectContext)
@@ -126,29 +126,27 @@ struct ProjectsView: View {
             dataController.save()
         }
     }
-    
+
     func delete(_ offsets: IndexSet, from project: Project) {
         // call before loop, so methods in projectItems don't get executed every time
         let allItems = project.projectItems(using: sortOrder)
-        
+
         for offset in offsets {
             let item = allItems[offset]
             dataController.delete(item)
         }
-        
+
         // items get deleted in batches, if it needs to be deleted immediately call:
         // dataController.container.viewContext.processPendingChanges()
-        
+
         dataController.save()
     }
-    
-    
 
 }
 
 struct ProjectsView_Previews: PreviewProvider {
     static var dataController = DataController.preview
-    
+
     static var previews: some View {
         ProjectsView(showClosedProjects: false)
             .environment(\.managedObjectContext, dataController.container.viewContext)
