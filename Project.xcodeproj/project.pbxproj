@@ -99,33 +99,17 @@
 		193D9E37290FD2770012B961 /* Project */ = {
 			isa = PBXGroup;
 			children = (
-				193D9E4B29111E630012B961 /* Info.plist */,
 				193D9E38290FD2770012B961 /* ProjectApp.swift */,
 				193D9E3A290FD2770012B961 /* ContentView.swift */,
-				193D9E3C290FD2780012B961 /* Assets.xcassets */,
-				193D9E3E290FD2780012B961 /* Preview Content */,
-				193D9E46290FD2A50012B961 /* Main.xcdatamodeld */,
 				193D9E49290FDAD10012B961 /* DataController.swift */,
-				193D9E4C291122260012B961 /* HomeView.swift */,
-				193D9E7E2928E4C30012B961 /* ProjectSummaryView.swift */,
-				193D9E7C2928E4100012B961 /* ItemListView.swift */,
-				193D9E72291F657D0012B961 /* Localizable.strings */,
-				193D9E4E291122930012B961 /* ProjectsView.swift */,
-				193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */,
-				193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */,
-				193D9E542914D2850012B961 /* EditItemView.swift */,
-				193D9E562914D7390012B961 /* ItemRowView.swift */,
-				193D9E5829150EC90012B961 /* Binding-onChange.swift */,
-				193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */,
+				195619E529443E150078BA8E /* Activities */,
+				195619E929443EA60078BA8E /* Extensions */,
+				195619EA29443EB20078BA8E /* Localization */,
+				193D9E3C290FD2780012B961 /* Assets.xcassets */,
 				193D9E5C291518E10012B961 /* Colors.xcassets */,
-				193D9E5E29151A1E0012B961 /* EditProjectView.swift */,
-				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
-				193D9E62291909F10012B961 /* Bundle-Decodable.swift */,
-				193D9E7A291F9A710012B961 /* Awards.json */,
-				193D9E6629190FEB0012B961 /* Award.swift */,
-				193D9E682919107E0012B961 /* AwardsView.swift */,
-				193D9E6A291BA78D0012B961 /* Color-Additions.swift */,
-				193D9E76291F9A610012B961 /* Localizable.stringsdict */,
+				193D9E4B29111E630012B961 /* Info.plist */,
+				193D9E46290FD2A50012B961 /* Main.xcdatamodeld */,
+				193D9E3E290FD2780012B961 /* Preview Content */,
 			);
 			path = Project;
 			sourceTree = "<group>";
@@ -136,6 +120,70 @@
 				193D9E3F290FD2780012B961 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		195619E529443E150078BA8E /* Activities */ = {
+			isa = PBXGroup;
+			children = (
+				195619E829443E370078BA8E /* Awards */,
+				195619E629443E1F0078BA8E /* Home */,
+				195619E729443E320078BA8E /* Projects */,
+			);
+			path = Activities;
+			sourceTree = "<group>";
+		};
+		195619E629443E1F0078BA8E /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				193D9E4C291122260012B961 /* HomeView.swift */,
+				193D9E7C2928E4100012B961 /* ItemListView.swift */,
+				193D9E7E2928E4C30012B961 /* ProjectSummaryView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		195619E729443E320078BA8E /* Projects */ = {
+			isa = PBXGroup;
+			children = (
+				193D9E542914D2850012B961 /* EditItemView.swift */,
+				193D9E5E29151A1E0012B961 /* EditProjectView.swift */,
+				193D9E562914D7390012B961 /* ItemRowView.swift */,
+				193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */,
+				193D9E4E291122930012B961 /* ProjectsView.swift */,
+				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
+			);
+			path = Projects;
+			sourceTree = "<group>";
+		};
+		195619E829443E370078BA8E /* Awards */ = {
+			isa = PBXGroup;
+			children = (
+				193D9E6629190FEB0012B961 /* Award.swift */,
+				193D9E7A291F9A710012B961 /* Awards.json */,
+				193D9E682919107E0012B961 /* AwardsView.swift */,
+			);
+			path = Awards;
+			sourceTree = "<group>";
+		};
+		195619E929443EA60078BA8E /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */,
+				193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */,
+				193D9E5829150EC90012B961 /* Binding-onChange.swift */,
+				193D9E62291909F10012B961 /* Bundle-Decodable.swift */,
+				193D9E6A291BA78D0012B961 /* Color-Additions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		195619EA29443EB20078BA8E /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				193D9E72291F657D0012B961 /* Localizable.strings */,
+				193D9E76291F9A610012B961 /* Localizable.stringsdict */,
+			);
+			path = Localization;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
