@@ -37,6 +37,7 @@
 		195619F92948877B0078BA8E /* AssetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619F82948877B0078BA8E /* AssetTests.swift */; };
 		195619FB2951B8020078BA8E /* CoreDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619FA2951B8020078BA8E /* CoreDataTests.swift */; };
 		195619FD2951BA8F0078BA8E /* AwardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619FC2951BA8F0078BA8E /* AwardTests.swift */; };
+		195619FF2951C5690078BA8E /* DevelopmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619FE2951C5690078BA8E /* DevelopmentTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +87,7 @@
 		195619F82948877B0078BA8E /* AssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetTests.swift; sourceTree = "<group>"; };
 		195619FA2951B8020078BA8E /* CoreDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataTests.swift; sourceTree = "<group>"; };
 		195619FC2951BA8F0078BA8E /* AwardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardTests.swift; sourceTree = "<group>"; };
+		195619FE2951C5690078BA8E /* DevelopmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -220,6 +222,7 @@
 				195619F1294885C60078BA8E /* ProjectTests.swift */,
 				195619FA2951B8020078BA8E /* CoreDataTests.swift */,
 				195619FC2951BA8F0078BA8E /* AwardTests.swift */,
+				195619FE2951C5690078BA8E /* DevelopmentTests.swift */,
 				195619F82948877B0078BA8E /* AssetTests.swift */,
 			);
 			path = ProjectTests;
@@ -384,6 +387,7 @@
 				195619FD2951BA8F0078BA8E /* AwardTests.swift in Sources */,
 				195619F2294885C60078BA8E /* ProjectTests.swift in Sources */,
 				195619FB2951B8020078BA8E /* CoreDataTests.swift in Sources */,
+				195619FF2951C5690078BA8E /* DevelopmentTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
