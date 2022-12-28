@@ -41,6 +41,7 @@
 		19561A01295462CD0078BA8E /* ExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19561A00295462CD0078BA8E /* ExtensionTests.swift */; };
 		19561A04295463E60078BA8E /* DecodableDictionary.json in Resources */ = {isa = PBXBuildFile; fileRef = 19561A03295463E60078BA8E /* DecodableDictionary.json */; };
 		19561A06295464110078BA8E /* DecodableString.json in Resources */ = {isa = PBXBuildFile; fileRef = 19561A05295464110078BA8E /* DecodableString.json */; };
+		19561A0829599A350078BA8E /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19561A0729599A350078BA8E /* PerformanceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -94,6 +95,7 @@
 		19561A00295462CD0078BA8E /* ExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExtensionTests.swift; path = ProjectTests/ExtensionTests.swift; sourceTree = SOURCE_ROOT; };
 		19561A03295463E60078BA8E /* DecodableDictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DecodableDictionary.json; sourceTree = "<group>"; };
 		19561A05295464110078BA8E /* DecodableString.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DecodableString.json; sourceTree = "<group>"; };
+		19561A0729599A350078BA8E /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -232,6 +234,7 @@
 				195619FC2951BA8F0078BA8E /* AwardTests.swift */,
 				195619FE2951C5690078BA8E /* DevelopmentTests.swift */,
 				195619F82948877B0078BA8E /* AssetTests.swift */,
+				19561A0729599A350078BA8E /* PerformanceTests.swift */,
 			);
 			path = ProjectTests;
 			sourceTree = "<group>";
@@ -402,6 +405,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19561A0829599A350078BA8E /* PerformanceTests.swift in Sources */,
 				195619F92948877B0078BA8E /* AssetTests.swift in Sources */,
 				195619FD2951BA8F0078BA8E /* AwardTests.swift in Sources */,
 				195619F2294885C60078BA8E /* ProjectTests.swift in Sources */,
