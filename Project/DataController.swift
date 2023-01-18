@@ -36,6 +36,12 @@ class DataController: ObservableObject {
             if let error = error {
                 fatalError("Fatal error loading store: \(error.localizedDescription)")
             }
+
+            #if DEBUG
+            if CommandLine.arguments.contains("enable-testing") {
+                self.deleteAll()
+            }
+            #endif
         }
     }
 
@@ -74,6 +80,7 @@ class DataController: ObservableObject {
             project.items = []
             project.creationDate  = Date()
             project.closed = Bool.random()
+            project.isTask = false
 
             for itemCounter in 1...10 {
                 let item = Item(context: viewContext)

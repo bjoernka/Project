@@ -29,7 +29,7 @@ struct ProjectsView: View {
         projects = FetchRequest<Project>(entity: Project.entity(),
         sortDescriptors: [
             NSSortDescriptor(keyPath: \Project.creationDate, ascending: false)
-        ], predicate: NSPredicate(format: "closed = %d", showClosedProjects))
+        ], predicate: NSPredicate(format: "isTask = false OR isTask = nil", showClosedProjects))
     }
 
     var projectsList: some View {

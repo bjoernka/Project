@@ -75,6 +75,7 @@ extension Project {
         project.detail = "This is an example Project"
         project.closed = true
         project.creationDate = Date()
+        project.isTask = false
 
         return project
     }

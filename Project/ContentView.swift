@@ -29,19 +29,26 @@ struct ContentView: View {
                     Text("Open")
                 }
 
-            ProjectsView(showClosedProjects: true)
-                .tag(ProjectsView.closedTag)
+            TaskView()
+                .tag(TaskView.taskTag)
                 .tabItem {
                     Image(systemName: "checkmark")
-                    Text("Closed")
+                    Text("Tasks")
                 }
 
-            AwardsView()
-                .tag(AwardsView.tag)
+            PointsView()
                 .tabItem {
-                    Image(systemName: "rosette")
-                    Text("Awards")
+                    Image(systemName: "chart.bar")
+                    Text("Points")
                 }
+
+//            AwardsView()
+//                .tag(AwardsView.tag)
+//                .tabItem {
+//                    Image(systemName: "rosette")
+//                    Text("Awards")
+//                }
+
         }
     }
 }

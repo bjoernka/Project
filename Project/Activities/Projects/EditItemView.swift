@@ -67,15 +67,26 @@ struct EditItemView: View {
     }
 
     func updateScore() {
+
+        score = 0
+
         if completed == true {
             if item.priority == 1 {
-                score = Int(score ?? 0) + 10
+                score = 10
             } else if item.priority == 2 {
-                score = Int(score ?? 0) + 20
+                score = 20
             } else if item.priority == 3 {
-                score = Int(score ?? 0) + 30
+                score = 30
             }
         }
+
+        let newPoints = Points(context: dataController.container.viewContext)
+        newPoints.amount = Int16(score!)
+        newPoints.item = item.itemTitle
+        newPoints.project = item.project?.projectTitle
+        newPoints.completionDate = Date.now
+        dataController.save()
+
     }
 }
 
