@@ -6,50 +6,50 @@
 //
 
 import SwiftUI
+import CoreSpotlight
 
 struct ContentView: View {
     // SceneStorage instead of AppStorage, so selectedView is attached
     // to individual instances of the application (important for iPadOS
     // selectedView is optional, so at the first start it will show HomeView
     @SceneStorage("selectedView") var selectedView: String?
+    @EnvironmentObject var dataController: DataController
 
     var body: some View {
         TabView(selection: $selectedView) {
-            HomeView()
+            HomeView(dataController: dataController)
                 .tag(HomeView.tag)
                 .tabItem {
                     Image(systemName: "house")
                     Text("Home")
                 }
 
-            ProjectsView(showClosedProjects: false)
+            ProjectsView(dataController: dataController, showClosedProjects: false)
                 .tag(ProjectsView.openTag)
                 .tabItem {
                     Image(systemName: "list.bullet")
                     Text("Open")
                 }
 
-            TaskView()
-                .tag(TaskView.taskTag)
+            ProjectsView(dataController: dataController, showClosedProjects: true)
+                .tag(ProjectsView.closedTag)
                 .tabItem {
                     Image(systemName: "checkmark")
-                    Text("Tasks")
+                    Text("Closed")
                 }
 
-            PointsView()
+            AwardsView()
+                .tag(AwardsView.tag)
                 .tabItem {
-                    Image(systemName: "chart.bar")
-                    Text("Points")
+                    Image(systemName: "rosette")
+                    Text("Awards")
                 }
-
-//            AwardsView()
-//                .tag(AwardsView.tag)
-//                .tabItem {
-//                    Image(systemName: "rosette")
-//                    Text("Awards")
-//                }
-
         }
+        .onContinueUserActivity(CSSearchableItemActionType, perform: moveToHome)
+    }
+
+    func moveToHome(_ input: Any) {
+        selectedView = HomeView.tag
     }
 }
 

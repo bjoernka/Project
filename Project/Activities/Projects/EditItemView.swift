@@ -51,7 +51,7 @@ struct EditItemView: View {
             }
         }
         .navigationTitle("Edit Item")
-        .onDisappear(perform: dataController.save)
+        .onDisappear(perform: save)
         .onChange(of: completed) { _  in updateScore() }
     }
 
@@ -64,6 +64,10 @@ struct EditItemView: View {
         item.priority = Int16(priority)
         item.completed = completed
 
+    }
+
+    func save() {
+        dataController.update(item)
     }
 
     func updateScore() {
