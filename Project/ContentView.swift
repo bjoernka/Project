@@ -24,25 +24,29 @@ struct ContentView: View {
                     Text("Home")
                 }
 
-            ProjectsView(dataController: dataController, showClosedProjects: false)
+            ProjectsView(dataController: dataController, showClosedProjects: false, isTask: false)
                 .tag(ProjectsView.openTag)
                 .tabItem {
                     Image(systemName: "list.bullet")
-                    Text("Open")
+                    Text("Projects")
                 }
 
-            ProjectsView(dataController: dataController, showClosedProjects: true)
-                .tag(ProjectsView.closedTag)
+//            ProjectsView(dataController: dataController, showClosedProjects: true)
+//                .tag(ProjectsView.closedTag)
+//                .tabItem {
+//                    Image(systemName: "checkmark")
+//                    Text("Closed")
+//                }
+            ProjectsView(dataController: dataController, showClosedProjects: false, isTask: true)
                 .tabItem {
                     Image(systemName: "checkmark")
-                    Text("Closed")
+                    Text("Tasks")
                 }
 
-            AwardsView()
-                .tag(AwardsView.tag)
+            PointsView()
                 .tabItem {
-                    Image(systemName: "rosette")
-                    Text("Awards")
+                    Image(systemName: "point")
+                    Text("Points")
                 }
         }
         .onContinueUserActivity(CSSearchableItemActionType, perform: moveToHome)

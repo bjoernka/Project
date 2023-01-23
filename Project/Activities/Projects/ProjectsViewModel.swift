@@ -17,16 +17,19 @@ extension ProjectsView {
 
         let showClosedProjects: Bool
 
+        let isTask: Bool
+
         private let projectsController: NSFetchedResultsController<Project>
         @Published var projects = [Project]()
 
-        init(dataController: DataController, showClosedProjects: Bool) {
+        init(dataController: DataController, showClosedProjects: Bool, isTask: Bool) {
             self.showClosedProjects = showClosedProjects
             self.dataController = dataController
+            self.isTask = isTask
 
             let request: NSFetchRequest<Project> = Project.fetchRequest()
             request.sortDescriptors = [NSSortDescriptor(keyPath: \Project.creationDate, ascending: false)]
-            request.predicate = NSPredicate(format: "closed = %d", showClosedProjects)
+            request.predicate = NSPredicate(format: "isTask = %d", isTask)
 
             projectsController = NSFetchedResultsController(fetchRequest: request,
                                                             managedObjectContext: dataController.container.viewContext,
@@ -48,6 +51,7 @@ extension ProjectsView {
             let project = Project(context: dataController.container.viewContext)
             project.closed = false
             project.creationDate = Date()
+            project.isTask = isTask
             dataController.save()
         }
 

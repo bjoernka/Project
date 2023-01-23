@@ -45,6 +45,8 @@
 		19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */; };
 		19BBCF90297C002D0024DFEF /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF8F297C002D0024DFEF /* HomeViewModel.swift */; };
 		19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */; };
+		19BBCF96297E7FE10024DFEF /* PointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF93297E7FE10024DFEF /* PointsView.swift */; };
+		19BBCF98297E7FE10024DFEF /* Points-CoreDataHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF95297E7FE10024DFEF /* Points-CoreDataHelpers.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -102,6 +104,8 @@
 		19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsViewModel.swift; sourceTree = "<group>"; };
 		19BBCF8F297C002D0024DFEF /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRowViewModel.swift; sourceTree = "<group>"; };
+		19BBCF93297E7FE10024DFEF /* PointsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PointsView.swift; sourceTree = "<group>"; };
+		19BBCF95297E7FE10024DFEF /* Points-CoreDataHelpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Points-CoreDataHelpers.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,8 +200,9 @@
 				19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */,
 				193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */,
 				193D9E4E291122930012B961 /* ProjectsView.swift */,
-				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
 				19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */,
+				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
+				19BBCF93297E7FE10024DFEF /* PointsView.swift */,
 			);
 			path = Projects;
 			sourceTree = "<group>";
@@ -215,6 +220,7 @@
 		195619E929443EA60078BA8E /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				19BBCF95297E7FE10024DFEF /* Points-CoreDataHelpers.swift */,
 				193D9E502912788F0012B961 /* Item-CoreDataHelpers.swift */,
 				193D9E52291279470012B961 /* Project-CoreDataHelpers.swift */,
 				193D9E5829150EC90012B961 /* Binding-onChange.swift */,
@@ -398,6 +404,7 @@
 				193D9E6729190FEB0012B961 /* Award.swift in Sources */,
 				193D9E692919107E0012B961 /* AwardsView.swift in Sources */,
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
+				19BBCF96297E7FE10024DFEF /* PointsView.swift in Sources */,
 				193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */,
 				19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */,
 				193D9E7F2928E4C30012B961 /* ProjectSummaryView.swift in Sources */,
@@ -406,6 +413,7 @@
 				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
 				19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */,
+				19BBCF98297E7FE10024DFEF /* Points-CoreDataHelpers.swift in Sources */,
 				193D9E4D291122260012B961 /* HomeView.swift in Sources */,
 				193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */,
 				193D9E512912788F0012B961 /* Item-CoreDataHelpers.swift in Sources */,

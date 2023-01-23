@@ -9,7 +9,6 @@ import SwiftUI
 import CoreSpotlight
 
 struct HomeView: View {
-    @AppStorage("score") var score: Int?
     static let tag: String? = "Home"
 
     @State var selectedItem: Item?
