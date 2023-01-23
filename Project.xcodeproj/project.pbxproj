@@ -42,6 +42,9 @@
 		19561A04295463E60078BA8E /* DecodableDictionary.json in Resources */ = {isa = PBXBuildFile; fileRef = 19561A03295463E60078BA8E /* DecodableDictionary.json */; };
 		19561A06295464110078BA8E /* DecodableString.json in Resources */ = {isa = PBXBuildFile; fileRef = 19561A05295464110078BA8E /* DecodableString.json */; };
 		19561A0829599A350078BA8E /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19561A0729599A350078BA8E /* PerformanceTests.swift */; };
+		19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */; };
+		19BBCF90297C002D0024DFEF /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF8F297C002D0024DFEF /* HomeViewModel.swift */; };
+		19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +99,9 @@
 		19561A03295463E60078BA8E /* DecodableDictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DecodableDictionary.json; sourceTree = "<group>"; };
 		19561A05295464110078BA8E /* DecodableString.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DecodableString.json; sourceTree = "<group>"; };
 		19561A0729599A350078BA8E /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
+		19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsViewModel.swift; sourceTree = "<group>"; };
+		19BBCF8F297C002D0024DFEF /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRowViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -176,6 +182,7 @@
 				193D9E4C291122260012B961 /* HomeView.swift */,
 				193D9E7C2928E4100012B961 /* ItemListView.swift */,
 				193D9E7E2928E4C30012B961 /* ProjectSummaryView.swift */,
+				19BBCF8F297C002D0024DFEF /* HomeViewModel.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -186,9 +193,11 @@
 				193D9E542914D2850012B961 /* EditItemView.swift */,
 				193D9E5E29151A1E0012B961 /* EditProjectView.swift */,
 				193D9E562914D7390012B961 /* ItemRowView.swift */,
+				19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */,
 				193D9E5A2915138F0012B961 /* ProjectHeaderView.swift */,
 				193D9E4E291122930012B961 /* ProjectsView.swift */,
 				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
+				19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */,
 			);
 			path = Projects;
 			sourceTree = "<group>";
@@ -379,6 +388,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				193D9E4F291122930012B961 /* ProjectsView.swift in Sources */,
+				19BBCF90297C002D0024DFEF /* HomeViewModel.swift in Sources */,
 				193D9E6B291BA78D0012B961 /* Color-Additions.swift in Sources */,
 				193D9E5B2915138F0012B961 /* ProjectHeaderView.swift in Sources */,
 				193D9E63291909F10012B961 /* Bundle-Decodable.swift in Sources */,
@@ -389,11 +399,13 @@
 				193D9E692919107E0012B961 /* AwardsView.swift in Sources */,
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
 				193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */,
+				19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */,
 				193D9E7F2928E4C30012B961 /* ProjectSummaryView.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
 				193D9E572914D7390012B961 /* ItemRowView.swift in Sources */,
 				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
+				19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */,
 				193D9E4D291122260012B961 /* HomeView.swift in Sources */,
 				193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */,
 				193D9E512912788F0012B961 /* Item-CoreDataHelpers.swift in Sources */,
