@@ -18,6 +18,10 @@ struct EditItemView: View {
     @State private var priority: Int
     @State private var completed: Bool
 
+    @State private var remindMe: Bool
+    @State private var reminderTime: Date
+    @State private var showingNotificationsError = false
+
     @State var newScore = 0
 
     init(item: Item) {
@@ -28,6 +32,14 @@ struct EditItemView: View {
         _detail = State(wrappedValue: item.itemDetail)
         _priority = State(wrappedValue: Int(item.priority))
         _completed = State(wrappedValue: item.completed)
+
+        if let itemReminderTime = item.reminderTime {
+            _reminderTime = State(wrappedValue: itemReminderTime)
+            _remindMe = State(wrappedValue: true)
+        } else {
+            _reminderTime = State(wrappedValue: Date())
+            _remindMe = State(wrappedValue: false)
+        }
     }
 
     var body: some View {
@@ -44,6 +56,23 @@ struct EditItemView: View {
                     Text("High").tag(3)
                 }
                 .pickerStyle(SegmentedPickerStyle())
+            }
+
+            Section(header: Text("Project reminders")) {
+                Toggle("Show reminders", isOn: $remindMe.animation().onChange(update))
+                    .alert(isPresented: $showingNotificationsError) {
+                        Alert(title: Text("Oops!"),
+                              message: Text("There was a problem. Please check you have notifications enabled."),
+                              primaryButton: .default(Text("Check Settings"), action: showAppSettings),
+                              secondaryButton: .cancel()
+                        )
+                    }
+
+                if remindMe {
+                    DatePicker("Reminder time",
+                               selection: $reminderTime.onChange(update),
+                               displayedComponents: .hourAndMinute)
+                }
             }
 
             Section {
@@ -63,6 +92,21 @@ struct EditItemView: View {
         item.detail = detail
         item.priority = Int16(priority)
         item.completed = completed
+
+        if remindMe {
+            item.reminderTime = reminderTime
+
+            dataController.addReminders(for: item) { success in
+                if success == false {
+                    item.reminderTime = nil
+                    remindMe = false
+                    showingNotificationsError = true
+                }
+            }
+        } else {
+            item.reminderTime = nil
+            dataController.removeReminders(for: item)
+        }
 
     }
 
@@ -90,6 +134,17 @@ struct EditItemView: View {
         newPoints.project = item.project?.projectTitle
         newPoints.completionDate = Date.now
         dataController.save()
+
+    }
+
+    func showAppSettings() {
+        guard let settingsURL = URL(string: UIApplication.openSettingsURLString) else {
+            return
+        }
+
+        if UIApplication.shared.canOpenURL(settingsURL) {
+            UIApplication.shared.open(settingsURL)
+        }
 
     }
 }

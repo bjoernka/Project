@@ -17,7 +17,9 @@ struct ProjectsView: View {
     @State private var showingSortOrder = false
 
     init(dataController: DataController, showClosedProjects: Bool, isTask: Bool) {
-        let viewModel = ViewModel(dataController: dataController, showClosedProjects: showClosedProjects, isTask: isTask)
+        let viewModel = ViewModel(dataController: dataController,
+                                  showClosedProjects: showClosedProjects,
+                                  isTask: isTask)
         _viewModel = StateObject(wrappedValue: viewModel)
     }
 
@@ -109,9 +111,6 @@ struct ProjectsView: View {
             SelectSomethingView()
         }
     }
-
-
-
 }
 
 struct ProjectsView_Previews: PreviewProvider {

@@ -24,13 +24,13 @@ struct HomeView: View {
         [GridItem(.fixed(100))]
     }
 
-    var scoreToolbarItem: some ToolbarContent {
-        ToolbarItem(placement: .navigationBarLeading) {
-            Text("\(score ?? 0) points")
-                .foregroundColor(.secondary)
-                .bold()
-        }
-    }
+//    var scoreToolbarItem: some ToolbarContent {
+//        ToolbarItem(placement: .navigationBarLeading) {
+//            Text("\(score ?? 0) points")
+//                .foregroundColor(.secondary)
+//                .bold()
+//        }
+//    }
 
     var addDataToolBarItem: some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
@@ -67,7 +67,7 @@ struct HomeView: View {
             .background(Color.systemGroupedBackground.ignoresSafeArea())
             .navigationTitle("Home")
             .toolbar {
-                scoreToolbarItem
+                // scoreToolbarItem
                 addDataToolBarItem
             }
             .onContinueUserActivity(CSSearchableItemActionType, perform: loadSpotlightItem)
