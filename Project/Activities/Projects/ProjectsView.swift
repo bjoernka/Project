@@ -21,6 +21,8 @@ struct ProjectsView: View {
                                   showClosedProjects: showClosedProjects,
                                   isTask: isTask)
         _viewModel = StateObject(wrappedValue: viewModel)
+
+        //dataController.appLaunched()
     }
 
     var projectsList: some View {
@@ -109,6 +111,9 @@ struct ProjectsView: View {
             }
 
             SelectSomethingView()
+        }
+        .sheet(isPresented: $viewModel.showingUnlockView) {
+            UnlockView()
         }
     }
 }

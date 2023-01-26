@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		192ADA08298267C900A0F826 /* SKProduct-LocalizedPrice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA07298267C900A0F826 /* SKProduct-LocalizedPrice.swift */; };
+		192ADA0A298268C600A0F826 /* PurchaseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA09298268C600A0F826 /* PurchaseButton.swift */; };
+		192ADA0C298269BB00A0F826 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA0B298269BB00A0F826 /* ProductView.swift */; };
+		192ADA0E29826BC500A0F826 /* UnlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA0D29826BC500A0F826 /* UnlockView.swift */; };
 		193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E38290FD2770012B961 /* ProjectApp.swift */; };
 		193D9E3B290FD2770012B961 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E3A290FD2770012B961 /* ContentView.swift */; };
 		193D9E3D290FD2780012B961 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 193D9E3C290FD2780012B961 /* Assets.xcassets */; };
@@ -47,6 +51,7 @@
 		19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */; };
 		19BBCF96297E7FE10024DFEF /* PointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF93297E7FE10024DFEF /* PointsView.swift */; };
 		19BBCF98297E7FE10024DFEF /* Points-CoreDataHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF95297E7FE10024DFEF /* Points-CoreDataHelpers.swift */; };
+		19BBCF9C29813EB70024DFEF /* UnlockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BBCF9B29813EB70024DFEF /* UnlockManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +65,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		192ADA07298267C900A0F826 /* SKProduct-LocalizedPrice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SKProduct-LocalizedPrice.swift"; sourceTree = "<group>"; };
+		192ADA09298268C600A0F826 /* PurchaseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseButton.swift; sourceTree = "<group>"; };
+		192ADA0B298269BB00A0F826 /* ProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
+		192ADA0D29826BC500A0F826 /* UnlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockView.swift; sourceTree = "<group>"; };
 		193D9E35290FD2770012B961 /* Project.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Project.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		193D9E38290FD2770012B961 /* ProjectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectApp.swift; sourceTree = "<group>"; };
 		193D9E3A290FD2770012B961 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -106,6 +115,8 @@
 		19BBCF91297D5C0B0024DFEF /* ItemRowViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRowViewModel.swift; sourceTree = "<group>"; };
 		19BBCF93297E7FE10024DFEF /* PointsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PointsView.swift; sourceTree = "<group>"; };
 		19BBCF95297E7FE10024DFEF /* Points-CoreDataHelpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Points-CoreDataHelpers.swift"; sourceTree = "<group>"; };
+		19BBCF9B29813EB70024DFEF /* UnlockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockManager.swift; sourceTree = "<group>"; };
+		19BBCF9D298140940024DFEF /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -126,6 +137,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		192ADA0F298294A700A0F826 /* In App Purchase */ = {
+			isa = PBXGroup;
+			children = (
+				19BBCF9B29813EB70024DFEF /* UnlockManager.swift */,
+				192ADA09298268C600A0F826 /* PurchaseButton.swift */,
+				192ADA07298267C900A0F826 /* SKProduct-LocalizedPrice.swift */,
+				192ADA0B298269BB00A0F826 /* ProductView.swift */,
+				192ADA0D29826BC500A0F826 /* UnlockView.swift */,
+			);
+			path = "In App Purchase";
+			sourceTree = "<group>";
+		};
 		193D9E2C290FD2770012B961 = {
 			isa = PBXGroup;
 			children = (
@@ -150,6 +173,7 @@
 				193D9E38290FD2770012B961 /* ProjectApp.swift */,
 				193D9E3A290FD2770012B961 /* ContentView.swift */,
 				193D9E49290FDAD10012B961 /* DataController.swift */,
+				19BBCF9D298140940024DFEF /* Configuration.storekit */,
 				195619E529443E150078BA8E /* Activities */,
 				195619E929443EA60078BA8E /* Extensions */,
 				195619EA29443EB20078BA8E /* Localization */,
@@ -173,6 +197,7 @@
 		195619E529443E150078BA8E /* Activities */ = {
 			isa = PBXGroup;
 			children = (
+				192ADA0F298294A700A0F826 /* In App Purchase */,
 				195619E829443E370078BA8E /* Awards */,
 				195619E629443E1F0078BA8E /* Home */,
 				195619E729443E320078BA8E /* Projects */,
@@ -394,10 +419,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				193D9E4F291122930012B961 /* ProjectsView.swift in Sources */,
+				192ADA0C298269BB00A0F826 /* ProductView.swift in Sources */,
 				19BBCF90297C002D0024DFEF /* HomeViewModel.swift in Sources */,
 				193D9E6B291BA78D0012B961 /* Color-Additions.swift in Sources */,
 				193D9E5B2915138F0012B961 /* ProjectHeaderView.swift in Sources */,
 				193D9E63291909F10012B961 /* Bundle-Decodable.swift in Sources */,
+				19BBCF9C29813EB70024DFEF /* UnlockManager.swift in Sources */,
 				193D9E48290FD2A50012B961 /* Main.xcdatamodeld in Sources */,
 				193D9E7D2928E4100012B961 /* ItemListView.swift in Sources */,
 				193D9E612917B4E40012B961 /* SelectSomethingView.swift in Sources */,
@@ -405,7 +432,9 @@
 				193D9E692919107E0012B961 /* AwardsView.swift in Sources */,
 				193D9E53291279470012B961 /* Project-CoreDataHelpers.swift in Sources */,
 				19BBCF96297E7FE10024DFEF /* PointsView.swift in Sources */,
+				192ADA0E29826BC500A0F826 /* UnlockView.swift in Sources */,
 				193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */,
+				192ADA0A298268C600A0F826 /* PurchaseButton.swift in Sources */,
 				19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */,
 				193D9E7F2928E4C30012B961 /* ProjectSummaryView.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
@@ -413,6 +442,7 @@
 				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
 				19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */,
+				192ADA08298267C900A0F826 /* SKProduct-LocalizedPrice.swift in Sources */,
 				19BBCF98297E7FE10024DFEF /* Points-CoreDataHelpers.swift in Sources */,
 				193D9E4D291122260012B961 /* HomeView.swift in Sources */,
 				193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */,
