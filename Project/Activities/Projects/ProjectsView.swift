@@ -22,7 +22,7 @@ struct ProjectsView: View {
                                   isTask: isTask)
         _viewModel = StateObject(wrappedValue: viewModel)
 
-        //dataController.appLaunched()
+        // dataController.appLaunched()
     }
 
     var projectsList: some View {
@@ -50,6 +50,18 @@ struct ProjectsView: View {
             }
         }
         .listStyle(InsetGroupedListStyle())
+    }
+
+    var untickAllToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarTrailing) {
+            Button {
+                withAnimation {
+                    viewModel.untickAll()
+                }
+            } label: {
+                Label("Untick all", systemImage: "minus")
+            }
+        }
     }
 
     var addProjectToolbarItem: some ToolbarContent {
@@ -98,8 +110,9 @@ struct ProjectsView: View {
                     projectsList
                 }
             }
-            .navigationTitle(viewModel.showClosedProjects ? "Closed Projects" : "Open Projects")
+            .navigationTitle(viewModel.isTask ? "Tasks" : "Open Projects")
             .toolbar {
+                untickAllToolbarItem
                 addProjectToolbarItem
                 sortOrderToolbarItem
             }
@@ -115,6 +128,11 @@ struct ProjectsView: View {
         .sheet(isPresented: $viewModel.showingUnlockView) {
             UnlockView()
         }
+        .onOpenURL(perform: openURL)
+    }
+
+    func openURL(_ url: URL) {
+        viewModel.addProject()
     }
 }
 

@@ -50,7 +50,9 @@ extension ProjectsView {
         }
 
         func addProject() {
-            let canCreate = dataController.fullVersionUnlocked || dataController.count(for: Project.fetchRequest()) < 3
+            // let canCreate = dataController.fullVersionUnlocked ||
+            // dataController.count(for: Project.fetchRequest()) < 3
+            let canCreate = true
 
             if canCreate {
                 let project = Project(context: dataController.container.viewContext)
@@ -59,7 +61,7 @@ extension ProjectsView {
                 project.isTask = isTask
                 dataController.save()
             } else {
-                showingUnlockView.toggle()
+                // showingUnlockView.toggle()
             }
         }
 
@@ -89,6 +91,16 @@ extension ProjectsView {
             if let newProjects = controller.fetchedObjects as? [Project] {
                 projects = newProjects
             }
+        }
+
+        func untickAll() {
+            for project in projects {
+                for item in project.projectItems {
+                    item.completed = false
+                }
+                project.title = project.projectTitle
+            }
+            dataController.save()
         }
     }
 }

@@ -11,6 +11,8 @@
 		192ADA0A298268C600A0F826 /* PurchaseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA09298268C600A0F826 /* PurchaseButton.swift */; };
 		192ADA0C298269BB00A0F826 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA0B298269BB00A0F826 /* ProductView.swift */; };
 		192ADA0E29826BC500A0F826 /* UnlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA0D29826BC500A0F826 /* UnlockView.swift */; };
+		192ADA112983CCD600A0F826 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA102983CCD600A0F826 /* AppDelegate.swift */; };
+		192ADA132983CCE400A0F826 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA122983CCE400A0F826 /* SceneDelegate.swift */; };
 		193D9E39290FD2770012B961 /* ProjectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E38290FD2770012B961 /* ProjectApp.swift */; };
 		193D9E3B290FD2770012B961 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E3A290FD2770012B961 /* ContentView.swift */; };
 		193D9E3D290FD2780012B961 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 193D9E3C290FD2780012B961 /* Assets.xcassets */; };
@@ -69,6 +71,8 @@
 		192ADA09298268C600A0F826 /* PurchaseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseButton.swift; sourceTree = "<group>"; };
 		192ADA0B298269BB00A0F826 /* ProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
 		192ADA0D29826BC500A0F826 /* UnlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockView.swift; sourceTree = "<group>"; };
+		192ADA102983CCD600A0F826 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		192ADA122983CCE400A0F826 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		193D9E35290FD2770012B961 /* Project.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Project.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		193D9E38290FD2770012B961 /* ProjectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectApp.swift; sourceTree = "<group>"; };
 		193D9E3A290FD2770012B961 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -171,6 +175,8 @@
 			isa = PBXGroup;
 			children = (
 				193D9E38290FD2770012B961 /* ProjectApp.swift */,
+				192ADA102983CCD600A0F826 /* AppDelegate.swift */,
+				192ADA122983CCE400A0F826 /* SceneDelegate.swift */,
 				193D9E3A290FD2770012B961 /* ContentView.swift */,
 				193D9E49290FDAD10012B961 /* DataController.swift */,
 				19BBCF9D298140940024DFEF /* Configuration.storekit */,
@@ -440,6 +446,8 @@
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
 				193D9E572914D7390012B961 /* ItemRowView.swift in Sources */,
 				193D9E5929150EC90012B961 /* Binding-onChange.swift in Sources */,
+				192ADA112983CCD600A0F826 /* AppDelegate.swift in Sources */,
+				192ADA132983CCE400A0F826 /* SceneDelegate.swift in Sources */,
 				193D9E3B290FD2770012B961 /* ContentView.swift in Sources */,
 				19BBCF8E297B799A0024DFEF /* ProjectsViewModel.swift in Sources */,
 				192ADA08298267C900A0F826 /* SKProduct-LocalizedPrice.swift in Sources */,

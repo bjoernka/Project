@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct ProjectApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject var dataController: DataController
     @StateObject var unlockManager: UnlockManager
 
@@ -33,7 +34,7 @@ struct ProjectApp: App {
                     NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification),
                     perform: save
                 )
-                .onAppear(perform: dataController.appLaunched)
+                // .onAppear(perform: dataController.appLaunched)
         }
     }
 
