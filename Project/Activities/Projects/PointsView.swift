@@ -16,6 +16,8 @@ struct PointsView: View {
 
     let points: FetchRequest<Points>
 
+    var totalPoints: Int = 0
+
     init() {
         points = FetchRequest<Points>(entity: Points.entity(),
         sortDescriptors: [
@@ -23,33 +25,99 @@ struct PointsView: View {
         ])
     }
 
+    func createChart() -> some View {
+        return Section {
+            Chart {
+                ForEach(points.wrappedValue) { point in
+                    BarMark(
+                        x: .value("Projects", point.project!),
+                        y: .value("Points", Int(point.amount))
+                    )
+                    .foregroundStyle(returnChartColor())
+                }
+            }
+            .padding(10)
+            .frame(height: 200)
+        }
+    }
+
     var body: some View {
-        List {
-            Section {
-                Chart {
-                    ForEach(points.wrappedValue) { point in
-                        BarMark(
-                            x: .value("Date", point.pointsCompletionDate.formatted(date: .numeric, time: .omitted)),
-                            y: .value("Points", Int(point.amount))
-                        )
+        NavigationView {
+            List {
+                Section {
+                    Chart {
+                        ForEach(points.wrappedValue) { point in
+                            if point.pointsCompletionDate > Calendar.current.date(byAdding: .day,
+                                                                                  value: -7,
+                                                                                  to: Date())! {
+                                BarMark(
+                                    x: .value("Date", point.pointsCompletionDate.formatted(date: .numeric,
+                                                                                           time: .omitted)),
+                                    y: .value("Points", Int(point.amount))
+                                )
+                                .foregroundStyle(returnChartColor())
+                            }
+                        }
+                    }
+                    .padding(10)
+                    .frame(height: 200)
+                }
+
+                Section {
+                    Chart {
+                        ForEach(points.wrappedValue) { point in
+                            BarMark(
+                                x: .value("Date",
+                                          Calendar(identifier: .gregorian).component(.weekOfYear,
+                                                                                     from: point.pointsCompletionDate)),
+                                y: .value("Points", Int(point.amount))
+                            )
+                            .foregroundStyle(returnChartColor())
+                        }
+                    }
+                    .padding(10)
+                    .frame(height: 200)
+                }
+
+                createChart()
+
+                Section {
+                    Chart {
+                        ForEach(points.wrappedValue) { point in
+                            if point.pointsProject == "Evening" || point.pointsProject == "Morning" {
+                                BarMark(
+                                    x: .value("Points", Int(point.amount)),
+                                    y: .value("Date", point.pointsItem)
+                                )
+                                .foregroundStyle(returnChartColor())
+                            }
+                        }
+                    }
+                    .padding(10)
+                    .frame(height: 400)
+                }
+
+                Section {
+                    Text("Total points: " + String(calculateAllPoints()))
+                }
+
+                Section {
+                    Text("Change to last week:")
+                }
+
+                Section {
+                    Text("Average all time:")
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink("All points") {
+                        AllPointsList()
                     }
                 }
-                .padding(10)
-                .frame(height: 400)
-            }
-
-            Section {
-                Text("Average this week:")
-            }
-
-            Section {
-                Text("Change to last week:")
-            }
-
-            Section {
-                Text("Average all time:")
             }
         }
+
 //        List {
 //            ForEach(points.wrappedValue) { point in
 //                Section {
@@ -60,6 +128,24 @@ struct PointsView: View {
 //                }
 //            }
 //        }
+    }
+
+    func calculateAllPoints() -> Int {
+        var totalPoints: Int = 0
+        for point in points.wrappedValue {
+            totalPoints += Int(point.amount)
+        }
+        return totalPoints
+    }
+
+    func returnChartColor() -> Color {
+        switch calculateAllPoints() {
+        case 180:
+            return .red
+        default:
+            return .blue
+        }
+
     }
 }
 

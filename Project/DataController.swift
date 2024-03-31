@@ -10,6 +10,7 @@ import CoreSpotlight
 import StoreKit
 import SwiftUI
 import UserNotifications
+import WidgetKit
 
 /// An environment singleton responsible for managing our Core Data stack,
 /// including handling saving, counting fetch requests, tracking awards and dealing with sample data.
@@ -49,6 +50,12 @@ class DataController: ObservableObject {
         // (Swift previews, unit tests etc.) gets destroyed
         if inMemory {
             container.persistentStoreDescriptions.first?.url = URL(filePath: "/dev/null")
+        } else {
+            let groupID = "group.au.com.bjoernka.Project"
+
+            if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) {
+                container.persistentStoreDescriptions.first?.url = url.appendingPathComponent("Main.sqlite")
+            }
         }
 
         container.loadPersistentStores { _, error in
@@ -120,6 +127,7 @@ class DataController: ObservableObject {
     func save() {
         if container.viewContext.hasChanges {
             try? container.viewContext.save()
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 
@@ -131,6 +139,13 @@ class DataController: ObservableObject {
     }
 
     func delete(_ object: Item) {
+        let id = object.objectID.uriRepresentation().absoluteString
+        CSSearchableIndex.default().deleteSearchableItems(withIdentifiers: [id])
+
+        container.viewContext.delete(object)
+    }
+
+    func delete(_ object: Points) {
         let id = object.objectID.uriRepresentation().absoluteString
         CSSearchableIndex.default().deleteSearchableItems(withIdentifiers: [id])
 
@@ -149,26 +164,6 @@ class DataController: ObservableObject {
 
     func count<T>(for fetchRequest: NSFetchRequest<T>) -> Int {
         (try? container.viewContext.count(for: fetchRequest)) ?? 0
-    }
-
-    func hasEarned(award: Award) -> Bool {
-        switch award.criterion {
-        case "items":
-            // returns true if they added a certain number of items
-            let fetchRequest: NSFetchRequest<Item> = NSFetchRequest(entityName: "Item")
-            let awardCount = count(for: fetchRequest)
-            return awardCount >= award.value
-        case "complete":
-            // returns true if they completed a certain number of items
-            let fetchRequest: NSFetchRequest<Item> = NSFetchRequest(entityName: "Item")
-            fetchRequest.predicate = NSPredicate(format: "completed= true")
-            let awardCount = count(for: fetchRequest)
-            return awardCount >= award.value
-        default:
-            // an unknown award criterion; this should never be allowed
-            // fatalError("Unknown award criterion: \(award.criterion
-            return false
-        }
     }
 
     func update (_ item: Item) {
@@ -274,5 +269,27 @@ class DataController: ObservableObject {
 //        if let windowScene = scene as? UIWindowScene {
 //            SKStoreReviewController.requestReview(in: windowScene)
 //        }
+    }
+
+    func fetchRequestForTopItems(count: Int) -> NSFetchRequest<Item> {
+        let itemRequest: NSFetchRequest<Item> = Item.fetchRequest()
+
+        // only show items that are uncompleted AND project is not closed
+        let completedPredicate = NSPredicate(format: "completed = false")
+        let openPredicate = NSPredicate(format: "project.closed = false")
+        let compoundPredicate = NSCompoundPredicate(type: .and, subpredicates: [completedPredicate, openPredicate])
+
+        itemRequest.predicate = compoundPredicate
+
+        itemRequest.sortDescriptors = [
+            NSSortDescriptor(keyPath: \Item.priority, ascending: false)
+        ]
+
+        itemRequest.fetchLimit = count
+        return itemRequest
+    }
+
+    func results<T: NSManagedObject>(for fetchRequest: NSFetchRequest<T>) -> [T] {
+        return (try? container.viewContext.fetch(fetchRequest)) ?? []
     }
 }
