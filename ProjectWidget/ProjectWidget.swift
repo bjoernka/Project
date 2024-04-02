@@ -16,18 +16,18 @@ func setLengthOfArray(array: [Item], length: Int) -> [Item] {
 struct Provider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (SimpleEntry) -> Void) {
-        let entry = SimpleEntry(date: Date(), items: loadItems())
+        let entry = SimpleEntry(date: Date(), items: loadItems(), quotes: [Quote.example])
         completion(entry)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SimpleEntry>) -> Void) {
-        let entry = SimpleEntry(date: Date(), items: loadItems())
+        let entry = SimpleEntry(date: Date(), items: loadItems(), quotes: [Quote.example])
         let timeline = Timeline(entries: [entry], policy: .never)
         completion(timeline)
     }
 
     func placeholder(in context: Context) -> SimpleEntry {
-            SimpleEntry(date: Date(), items: loadItems())
+            SimpleEntry(date: Date(), items: loadItems(), quotes: [Quote.example])
     }
 
     func loadItems() -> [Item] {
@@ -41,12 +41,16 @@ struct Provider: TimelineProvider {
 struct SimpleEntry: TimelineEntry {
     let date: Date
     let items: [Item]
+    let quotes: [Quote]?
+}
+
+struct QuoteEntry: TimelineEntry {
+    let date: Date
+    let quote: [Quote]
 }
 
 struct ProjectWidgetEntryView: View {
     var entry: Provider.Entry
-
-
 
     var body: some View {
         HStack {
@@ -87,14 +91,10 @@ struct ProjectWidgetMultipleEntryView: View {
     var entry: Provider.Entry
 
     var body: some View {
-        Text("Hello, world!!!!")
-        if #available(iOSApplicationExtension 17.0, *) {
-            containerBackground(for: .widget) {
-                Color.blue
-            }
-        } else {
-            // Fallback on earlier versions
+        VStack {
+            Text("\(entry.quotes![0].quote)")
         }
+        .widgetBackground(Color.white)
     }
 }
 
@@ -128,13 +128,21 @@ struct ComplexProjectWidget: Widget {
         }
         .configurationDisplayName("Up next")
         .description("Your most important items.")
+        .supportedFamilies([.systemMedium])
     }
 }
 
 struct ProjectWidget_Previews: PreviewProvider {
     static var previews: some View {
         ProjectWidgetEntryView(entry: SimpleEntry(date: Date(), items: 
-            [Item.example, Item.example, Item.example]))
+            [Item.example, Item.example, Item.example], quotes: nil))
+            .previewContext(WidgetPreviewContext(family: .systemSmall))
+    }
+}
+
+struct MultiProjectWidget_Previews: PreviewProvider {
+    static var previews: some View {
+        ProjectWidgetMultipleEntryView(entry: SimpleEntry(date: Date(), items: [Item.example], quotes: [Quote.example]))
             .previewContext(WidgetPreviewContext(family: .systemSmall))
     }
 }

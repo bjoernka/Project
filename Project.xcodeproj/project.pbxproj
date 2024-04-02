@@ -39,6 +39,11 @@
 		193D9E78291F9A710012B961 /* Awards.json in Resources */ = {isa = PBXBuildFile; fileRef = 193D9E7A291F9A710012B961 /* Awards.json */; };
 		193D9E7D2928E4100012B961 /* ItemListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E7C2928E4100012B961 /* ItemListView.swift */; };
 		193D9E7F2928E4C30012B961 /* ProjectSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E7E2928E4C30012B961 /* ProjectSummaryView.swift */; };
+		194CFD412BB9176500BB7964 /* Quotes.json in Resources */ = {isa = PBXBuildFile; fileRef = 194CFD402BB9176500BB7964 /* Quotes.json */; };
+		194CFD432BB9178800BB7964 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194CFD422BB9178800BB7964 /* Quote.swift */; };
+		194CFD442BB918F000BB7964 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194CFD422BB9178800BB7964 /* Quote.swift */; };
+		194CFD452BB9190B00BB7964 /* Bundle-Decodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D9E62291909F10012B961 /* Bundle-Decodable.swift */; };
+		194CFD462BB91AC600BB7964 /* Quotes.json in Resources */ = {isa = PBXBuildFile; fileRef = 194CFD402BB9176500BB7964 /* Quotes.json */; };
 		195619F2294885C60078BA8E /* ProjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619F1294885C60078BA8E /* ProjectTests.swift */; };
 		195619F92948877B0078BA8E /* AssetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619F82948877B0078BA8E /* AssetTests.swift */; };
 		195619FB2951B8020078BA8E /* CoreDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195619FA2951B8020078BA8E /* CoreDataTests.swift */; };
@@ -156,6 +161,8 @@
 		193D9E7B291F9A730012B961 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = de; path = de.lproj/Awards.json; sourceTree = "<group>"; };
 		193D9E7C2928E4100012B961 /* ItemListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemListView.swift; sourceTree = "<group>"; };
 		193D9E7E2928E4C30012B961 /* ProjectSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSummaryView.swift; sourceTree = "<group>"; };
+		194CFD402BB9176500BB7964 /* Quotes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Quotes.json; sourceTree = "<group>"; };
+		194CFD422BB9178800BB7964 /* Quote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quote.swift; sourceTree = "<group>"; };
 		195619EF294885C60078BA8E /* ProjectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProjectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		195619F1294885C60078BA8E /* ProjectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectTests.swift; sourceTree = "<group>"; };
 		195619F82948877B0078BA8E /* AssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetTests.swift; sourceTree = "<group>"; };
@@ -393,6 +400,8 @@
 				199C156E29F4D31F00FD08F8 /* ProjectWidget.intentdefinition */,
 				199C156F29F4D32100FD08F8 /* Assets.xcassets */,
 				199C157129F4D32100FD08F8 /* Info.plist */,
+				194CFD402BB9176500BB7964 /* Quotes.json */,
+				194CFD422BB9178800BB7964 /* Quote.swift */,
 			);
 			path = ProjectWidget;
 			sourceTree = "<group>";
@@ -509,6 +518,7 @@
 				193D9E78291F9A710012B961 /* Awards.json in Resources */,
 				193D9E40290FD2780012B961 /* Preview Assets.xcassets in Resources */,
 				193D9E3D290FD2780012B961 /* Assets.xcassets in Resources */,
+				194CFD412BB9176500BB7964 /* Quotes.json in Resources */,
 				193D9E74291F9A610012B961 /* Localizable.stringsdict in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -527,6 +537,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				199C157029F4D32100FD08F8 /* Assets.xcassets in Resources */,
+				194CFD462BB91AC600BB7964 /* Quotes.json in Resources */,
 				19AB68CD2A2C9EAB00DE3C89 /* Colors.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -564,6 +575,7 @@
 				192ADA0C298269BB00A0F826 /* ProductView.swift in Sources */,
 				199C157329F4D32100FD08F8 /* ProjectWidget.intentdefinition in Sources */,
 				19BBCF90297C002D0024DFEF /* HomeViewModel.swift in Sources */,
+				194CFD432BB9178800BB7964 /* Quote.swift in Sources */,
 				193D9E6B291BA78D0012B961 /* Color-Additions.swift in Sources */,
 				193D9E5B2915138F0012B961 /* ProjectHeaderView.swift in Sources */,
 				193D9E63291909F10012B961 /* Bundle-Decodable.swift in Sources */,
@@ -622,8 +634,10 @@
 				199C156D29F4D31F00FD08F8 /* ProjectWidget.swift in Sources */,
 				19AB68CE2A2C9EBB00DE3C89 /* Points-CoreDataHelpers.swift in Sources */,
 				199C157229F4D32100FD08F8 /* ProjectWidget.intentdefinition in Sources */,
+				194CFD452BB9190B00BB7964 /* Bundle-Decodable.swift in Sources */,
 				199C156929F4D31F00FD08F8 /* ProjectWidgetBundle.swift in Sources */,
 				199C157B29F4D5AA00FD08F8 /* Main.xcdatamodeld in Sources */,
+				194CFD442BB918F000BB7964 /* Quote.swift in Sources */,
 				199C157C29F4D5DD00FD08F8 /* Item-CoreDataHelpers.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
