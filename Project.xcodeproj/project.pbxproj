@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0097712C2E8E5E5C009A97A1 /* PointsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0097712B2E8E5E5C009A97A1 /* PointsViewModel.swift */; };
 		192ADA08298267C900A0F826 /* SKProduct-LocalizedPrice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA07298267C900A0F826 /* SKProduct-LocalizedPrice.swift */; };
 		192ADA0A298268C600A0F826 /* PurchaseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA09298268C600A0F826 /* PurchaseButton.swift */; };
 		192ADA0C298269BB00A0F826 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192ADA0B298269BB00A0F826 /* ProductView.swift */; };
@@ -124,6 +125,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0097712B2E8E5E5C009A97A1 /* PointsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointsViewModel.swift; sourceTree = "<group>"; };
 		192ADA07298267C900A0F826 /* SKProduct-LocalizedPrice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SKProduct-LocalizedPrice.swift"; sourceTree = "<group>"; };
 		192ADA09298268C600A0F826 /* PurchaseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseButton.swift; sourceTree = "<group>"; };
 		192ADA0B298269BB00A0F826 /* ProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
@@ -321,6 +323,7 @@
 				19BBCF8D297B799A0024DFEF /* ProjectsViewModel.swift */,
 				193D9E602917B4E40012B961 /* SelectSomethingView.swift */,
 				19BBCF93297E7FE10024DFEF /* PointsView.swift */,
+				0097712B2E8E5E5C009A97A1 /* PointsViewModel.swift */,
 				19E3EFEF2A481C6000B5E90D /* AllPointsList.swift */,
 			);
 			path = Projects;
@@ -592,6 +595,7 @@
 				193D9E5F29151A1E0012B961 /* EditProjectView.swift in Sources */,
 				192ADA0A298268C600A0F826 /* PurchaseButton.swift in Sources */,
 				19BBCF92297D5C0B0024DFEF /* ItemRowViewModel.swift in Sources */,
+				0097712C2E8E5E5C009A97A1 /* PointsViewModel.swift in Sources */,
 				193D9E7F2928E4C30012B961 /* ProjectSummaryView.swift in Sources */,
 				193D9E4A290FDAD10012B961 /* DataController.swift in Sources */,
 				199C158029F4D6FC00FD08F8 /* DataController-Awards.swift in Sources */,
@@ -816,6 +820,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Project/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -848,6 +853,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Project/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -858,6 +864,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = au.com.bjoernka.Project;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

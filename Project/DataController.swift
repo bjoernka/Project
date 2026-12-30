@@ -12,17 +12,17 @@ import SwiftUI
 import UserNotifications
 import WidgetKit
 
-/// An environment singleton responsible for managing our Core Data stack,
+/// An environment singleton responsible for managing the Core Data stack,
 /// including handling saving, counting fetch requests, tracking awards and dealing with sample data.
 class DataController: ObservableObject {
 
-    /// The lone CloudKit container used to store all our data
+    /// The CloudKit container used to store all the data
     let container: NSPersistentCloudKitContainer
 
-    /// The UserDefaults suite where we're saving our data
+    /// The UserDefaults suite where data is saved
     let defaults: UserDefaults
 
-    /// Loads and saves whether our premium unlock has been purchased
+    /// Loads and saves whether the premium unlock has been purchased
     var fullVersionUnlocked: Bool {
         get {
             defaults.bool(forKey: "fullVersionUnlocked")
@@ -277,7 +277,9 @@ class DataController: ObservableObject {
         // only show items that are uncompleted AND project is not closed
         let completedPredicate = NSPredicate(format: "completed = false")
         let openPredicate = NSPredicate(format: "project.closed = false")
-        let compoundPredicate = NSCompoundPredicate(type: .and, subpredicates: [completedPredicate, openPredicate])
+        let taskPredicate = NSPredicate(format: "project.isTask = true")
+        let compoundPredicate = NSCompoundPredicate(type: .and,
+                                                    subpredicates: [completedPredicate, openPredicate, taskPredicate])
 
         itemRequest.predicate = compoundPredicate
 
@@ -287,6 +289,12 @@ class DataController: ObservableObject {
 
         itemRequest.fetchLimit = count
         return itemRequest
+    }
+
+    func fetchRequestForPoints() -> NSFetchRequest<Points> {
+        let pointRequest: NSFetchRequest<Points> = Points.fetchRequest()
+
+        return pointRequest
     }
 
     func results<T: NSManagedObject>(for fetchRequest: NSFetchRequest<T>) -> [T] {

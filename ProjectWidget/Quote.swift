@@ -13,5 +13,4 @@ struct Quote: Decodable, Identifiable {
     let author: String
 
     static let allQuotes = Bundle.main.decode([Quote].self, from: "Quotes.json")
-    static let example = allQuotes[0]
 }

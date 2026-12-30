@@ -40,14 +40,16 @@ struct ContentView: View {
 //                    Text("Closed")
 //                }
             ProjectsView(dataController: dataController, showClosedProjects: false, isTask: true)
+                .tag(ProjectsView.closedTag)
                 .tabItem {
                     Image(systemName: "checkmark")
                     Text("Tasks")
                 }
 
-            PointsView()
+            PointsView(dataController: dataController)
+                .tag(PointsView.pointTag)
                 .tabItem {
-                    Image(systemName: "point")
+                    Image(systemName: "dollarsign.gauge.chart.lefthalf.righthalf")
                     Text("Points")
                 }
         }
